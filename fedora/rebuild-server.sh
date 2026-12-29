@@ -246,6 +246,36 @@ if want restore; then
       fi
     done
   fi
+
+  # --- WAHA (WhatsApp API + OpenBot relay) ---------------------------------
+  WAHA_DIR="$DOWNLOADS/waha"
+  if [ ! -d "$WAHA_DIR" ]; then
+    # No waha.zip on the drive: fall back to the code on GitHub.
+    dnf_install git
+    run git clone git@github.com:abhijeetnazar/waha.git "$WAHA_DIR" \
+      || warn "waha: clone failed (add this machine's SSH key to GitHub)"
+  fi
+  if [ -d "$WAHA_DIR" ] || [ "$DRY_RUN" -eq 1 ]; then
+    # media/ is not backed up (too big); inbox/outbox may be empty
+    run mkdir -p "$WAHA_DIR/media" "$WAHA_DIR/inbox" "$WAHA_DIR/outbox"
+    if [ ! -f "$WAHA_DIR/.env" ]; then
+      run cp "$WAHA_DIR/.env.example" "$WAHA_DIR/.env"
+      run chmod 600 "$WAHA_DIR/.env"
+      warn "waha: .env created from .env.example: fill in WAHA_API_KEY, dashboard password and OPENBOT_WEBHOOK_* before starting it"
+    fi
+    # WhatsApp logins, exported by backup.sh from inside the container
+    SESS_TAR="$BACKUP_MNT/waha-sessions.tar.gz"
+    if [ -n "$(sudo ls -A "$WAHA_DIR/sessions" 2>/dev/null)" ] && [ "$FORCE_RESTORE" -eq 0 ]; then
+      info "skip WhatsApp sessions: $WAHA_DIR/sessions already has data"
+    elif [ -f "$SESS_TAR" ] || [ "$DRY_RUN" -eq 1 ]; then
+      run sudo mkdir -p "$WAHA_DIR/sessions"
+      # the archive holds .sessions/...; unpack it as sessions/...
+      run sudo tar -xzf "$SESS_TAR" -C "$WAHA_DIR/sessions" --strip-components=1
+      info "restored WhatsApp sessions (numbers stay logged in)"
+    else
+      warn "waha: no waha-sessions.tar.gz on the drive: scan the QR code for each number in the WAHA dashboard (http://<host>:3011/dashboard)"
+    fi
+  fi
 fi
 
 # ---------------------------------------------------------------------------
@@ -463,6 +493,9 @@ cat <<EOF | tee -a "$LOG"
    - Put the Cloudflare tunnel token in ~/.config/cloudflared/tunnel.env
      as TUNNEL_TOKEN=..., then: $0 --only stacks
    - Each stack's .env and data come from your backup (see machine-inventory.md)
+   - WAHA: check http://<host>:3011/dashboard shows each number as WORKING;
+     the relay posts to OpenBot, so restore ~/.local/bin/openbot* and
+     ~/.config/OpenBot (git@github.com:abhijeetnazar/openbot_config.git)
 EOF
 if [ ${#WARNINGS[@]} -gt 0 ]; then
   printf '\n   Warnings:\n' | tee -a "$LOG"

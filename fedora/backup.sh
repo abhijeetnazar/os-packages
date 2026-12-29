@@ -36,6 +36,7 @@ EXCLUDES=(
   "homeassistant/music-assistant/data/.cache/*"
   "waha/media/*"          # 4.2 GB of WhatsApp media: too big for the 8 GB drive
   "waha/__pycache__/*"
+  "waha/sessions/*"       # exported separately as waha-sessions.tar.gz
 )
 
 MYSQL_CONTAINER="ols-docker-env-mysql-1"
@@ -77,6 +78,48 @@ dump_db() {
   fi
 }
 dump_db || true
+
+# --- 1b. WAHA WhatsApp logins ------------------------------------------------
+# waha/sessions is owned by root (the container), so it can't go in waha.zip.
+# Export it from inside the container instead, without browser caches, so a
+# restore keeps every number logged in (no QR re-scan).
+WAHA_CONTAINER="waha-waha-1"
+WAHA_SESSIONS_TAR="waha-sessions.tar.gz"
+backup_waha_sessions() {
+  if ! docker ps --format '{{.Names}}' | grep -qx "$WAHA_CONTAINER"; then
+    log "⚠ $WAHA_CONTAINER not running: WhatsApp sessions skipped"
+    return 1
+  fi
+  local tmp="$STAGING/$WAHA_SESSIONS_TAR.tmp"
+  log "📱 Exporting WAHA WhatsApp sessions..."
+  docker exec "$WAHA_CONTAINER" tar -C /app -czf - \
+      --exclude="Cache" --exclude="Code Cache" --exclude="GPUCache" \
+      --exclude="DawnWebGPUCache" --exclude="DawnGraphiteCache" \
+      --exclude="GrShaderCache" --exclude="ShaderCache" \
+      --exclude="Service Worker/CacheStorage" --exclude="component_crx_cache" \
+      --exclude="extensions_crx_cache" --exclude="OptimizationGuideModelsManifest" \
+      --exclude="Safe Browsing" --exclude="segmentation_platform" \
+      --exclude="BrowserMetrics*" --exclude="Singleton*" \
+      .sessions > "$tmp" 2>>"$LOG_FILE"
+  # tar exit 1 = "file changed as we read it" (session is live): still usable
+  if [ -s "$tmp" ] && gzip -t "$tmp" 2>/dev/null; then
+    chmod 600 "$tmp"
+    mv -f "$tmp" "$STAGING/$WAHA_SESSIONS_TAR"
+    log "✔ WhatsApp sessions: $(du -h "$STAGING/$WAHA_SESSIONS_TAR" | cut -f1)"
+    if cp -f "$STAGING/$WAHA_SESSIONS_TAR" "$BACKUP_DIR/.$WAHA_SESSIONS_TAR.part" && \
+       mv -f "$BACKUP_DIR/.$WAHA_SESSIONS_TAR.part" "$BACKUP_DIR/$WAHA_SESSIONS_TAR"; then
+      log "✔ Copied to $BACKUP_DIR/$WAHA_SESSIONS_TAR"
+    else
+      rm -f "$BACKUP_DIR/.$WAHA_SESSIONS_TAR.part"
+      log "❌ Copy failed for $WAHA_SESSIONS_TAR"
+      failed=1
+    fi
+  else
+    rm -f "$tmp"
+    log "❌ WhatsApp session export failed"
+    failed=1
+  fi
+}
 
 # --- 2. Zip + copy each project ---------------------------------------------
 failed=0
@@ -121,11 +164,12 @@ zip_project() {
 for project in "${PROJECTS[@]}"; do
   zip_project "$project"
 done
+backup_waha_sessions || true
 
 # --- 3. Keep only the latest set on the drive --------------------------------
 if [[ $failed -eq 0 ]]; then
   log "🧹 Removing everything else from the backup drive"
-  keep=("backup.log" "lost+found")
+  keep=("backup.log" "lost+found" "$WAHA_SESSIONS_TAR")
   for p in "${PROJECTS[@]}"; do keep+=("$p.zip"); done
   shopt -s dotglob nullglob
   for f in "$BACKUP_DIR"/*; do
