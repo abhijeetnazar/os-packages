@@ -45,7 +45,14 @@ Installs Chocolatey and uses `packages.config` to install software from the Choc
 .\windows\packages.bat /help          # Show help
 ```
 
+**winget (`winget-packages.bat`), an alternative to Chocolatey:**
+```batch
+.\windows\winget-packages.bat          # Install packages (Administrator)
+.\windows\winget-packages.bat /user    # Install Spotify (normal prompt)
+.\windows\winget-packages.bat /check   # Only check package availability
+```
+
 ## 📦 Customizing Packages
 
 - **MacOS**: Edit `MacOS/Brewfile`.
-- **Windows**: Edit `windows/packages.config`.
+- **Windows**: Edit `windows/packages.config` (Chocolatey) or `windows/winget-packages.txt` (winget).
