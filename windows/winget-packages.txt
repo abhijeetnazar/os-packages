@@ -54,6 +54,7 @@ Discord.Discord|winget|admin
 # WhatsApp (Microsoft Store only)
 9NKSQGP7F2NH|msstore|admin
 Zoom.Zoom|winget|admin
+Iriun.IriunWebcam|winget|admin
 Google.Antigravity|winget|admin
 # Installed with office365business.xml to get the Business edition
 Microsoft.Office|winget|admin
