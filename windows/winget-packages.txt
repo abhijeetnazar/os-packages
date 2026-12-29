@@ -63,4 +63,5 @@ Anthropic.ClaudeCode|winget|admin
 OpenAI.ChatGPT|winget|admin
 T3Tools.T3Code|winget|admin
 ZhipuAI.ZCode|winget|admin
+Anomaly.OpenCode|winget|admin
 SynthetifyLabs.OpenBot|winget|admin

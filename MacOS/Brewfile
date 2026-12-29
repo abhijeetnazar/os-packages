@@ -79,6 +79,7 @@ cask "tabby"
 cask "sourcetree"
 
 # AI Tools
+brew "opencode"
 cask "claude-code"
 cask "chatgpt"
 cask "t3-code"
