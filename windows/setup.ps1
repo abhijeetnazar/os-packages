@@ -84,6 +84,9 @@ if ($runPackages) {
     } else {
         Write-LogError "packages.config not found at $ConfigPath."
     }
+
+    # Audacity 4 is not on Chocolatey yet
+    winget install --id Audacity.Audacity --exact --source winget --silent --accept-package-agreements --accept-source-agreements
 }
 
 # --- Cleanup ---

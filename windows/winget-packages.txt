@@ -1,0 +1,67 @@
+# winget equivalents of packages.config, read by winget-packages.bat
+# Format: package id|source|context
+#   source : winget or msstore
+#   context: admin = installed from an elevated prompt
+#            user  = installer refuses to run elevated (use the /user flag)
+
+# Multimedia
+VideoLAN.VLC|winget|admin
+KDE.Kdenlive|winget|admin
+XnSoft.XnView.Classic|winget|admin
+HandBrake.HandBrake|winget|admin
+youtube-dl.youtube-dl|winget|admin
+Audacity.Audacity|winget|admin
+Apple.iTunes|winget|admin
+GOMLab.GOMPlayer|winget|admin
+OBSProject.OBSStudio|winget|admin
+Avidemux.Avidemux|winget|admin
+Spotify.Spotify|winget|user
+
+# Development
+Git.Git|winget|admin
+Anaconda.Anaconda3|winget|admin
+PuTTY.PuTTY|winget|admin
+Microsoft.VisualStudioCode|winget|admin
+WinSCP.WinSCP|winget|admin
+Microsoft.AzureCLI|winget|admin
+DBeaver.DBeaver.Community|winget|admin
+Atlassian.Sourcetree|winget|admin
+GitHub.GitHubDesktop|winget|admin
+Microsoft.SQLServerManagementStudio.22|winget|admin
+Docker.DockerDesktop|winget|admin
+
+# System & Utilities
+7zip.7zip|winget|admin
+calibre.calibre|winget|admin
+qBittorrent.qBittorrent|winget|admin
+ShareX.ShareX|winget|admin
+CodeSector.TeraCopy|winget|admin
+OpenVPNTechnologies.OpenVPNConnect|winget|admin
+NirSoft.BlueScreenView|winget|admin
+JAMSoftware.TreeSize.Free|winget|admin
+UderzoSoftware.SpaceSniffer|winget|admin
+TGRMNSoftware.BulkRenameUtility|winget|admin
+Mobatek.MobaXterm|winget|admin
+RealVNC.VNCViewer|winget|admin
+RealVNC.VNCServer|winget|admin
+Notepad++.Notepad++|winget|admin
+
+# Google & Communication
+Google.GoogleDrive|winget|admin
+Google.Chrome|winget|admin
+Google.ChromeRemoteDesktopHost|winget|admin
+Discord.Discord|winget|admin
+# WhatsApp (Microsoft Store only)
+9NKSQGP7F2NH|msstore|admin
+Zoom.Zoom|winget|admin
+Google.Antigravity|winget|admin
+# Installed with office365business.xml to get the Business edition
+Microsoft.Office|winget|admin
+
+# AI Tools (Google.Antigravity is listed above)
+Anthropic.ClaudeCode|winget|admin
+OpenAI.ChatGPT|winget|admin
+T3Tools.T3Code|winget|admin
+ZhipuAI.ZCode|winget|admin
+Anomaly.OpenCode|winget|admin
+SynthetifyLabs.OpenBot|winget|admin

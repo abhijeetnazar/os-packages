@@ -1,18 +1,13 @@
 # Homebrew Bundle - MacOS Setup
 # Use: brew bundle install --file=Brewfile
 
-# --- Taps ---
-tap "homebrew/bundle"
-tap "homebrew/cask"
-tap "homebrew/core"
-
 # --- Formulas ---
 brew "git"
-brew "docker"
 brew "apache-spark"
-brew "blackhole-16ch"
 brew "zsh"
 brew "scala"
+brew "yt-dlp"
+brew "sqlcmd"
 
 # --- Casks ---
 # Utilities
@@ -25,22 +20,23 @@ cask "alt-tab"
 cask "shottr"
 cask "hiddenbar"
 cask "github"
-cask "pensela"
 cask "onyx"
 cask "appcleaner"
-cask "vnc-viewer"
+cask "grandperspective"
+cask "realvnc-connect-viewer"
 cask "vnc-server"
 
 # Multimedia
 cask "vlc"
+cask "blackhole-16ch"
 cask "elmedia-player"
 cask "obs"
 cask "xnviewmp"
 cask "spotify"
 cask "audacity"
-cask "handbrake"
+cask "handbrake-app"
 cask "kdenlive"
-cask "avidemux"
+# Avidemux: disabled on Homebrew (not notarised by Apple), download from avidemux.org
 cask "losslesscut"
 cask "5kplayer"
 cask "gimp"
@@ -51,9 +47,10 @@ cask "google-chrome"
 cask "microsoft-edge"
 cask "zoom"
 cask "whatsapp"
+cask "discord"
+cask "chrome-remote-desktop-host"
 cask "google-drive"
 cask "free-download-manager"
-cask "qbittorrent"
 cask "openvpn-connect"
 
 # Productivity
@@ -61,10 +58,9 @@ cask "microsoft-office"
 cask "adobe-acrobat-reader"
 cask "calibre"
 cask "coteditor"
-cask "kindle"
 cask "transnomino"
 cask "iriunwebcam"
-cask "microsoft-remote-desktop"
+cask "windows-app"
 cask "anydesk"
 cask "obsidian"
 
@@ -76,6 +72,16 @@ cask "postman"
 cask "dbeaver-community"
 cask "oracle-jdk"
 cask "antigravity"
-cask "pycharm-ce"
+cask "docker-desktop"
+cask "azure-cli"
+cask "cyberduck"
+cask "tabby"
 cask "sourcetree"
-cask "brackets"
+
+# AI Tools
+brew "opencode"
+cask "claude-code"
+cask "chatgpt"
+cask "t3-code"
+cask "zcode"
+cask "openbot"

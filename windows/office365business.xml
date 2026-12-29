@@ -1,0 +1,8 @@
+<Configuration>
+  <Add>
+    <Product ID="O365BusinessRetail">
+      <Language ID="MatchOS" />
+    </Product>
+  </Add>
+  <Display Level="None" AcceptEULA="TRUE" />
+</Configuration>

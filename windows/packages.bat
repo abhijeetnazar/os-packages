@@ -12,11 +12,11 @@ set "SHOW_HELP=0"
 :: Parse Arguments
 :parse_args
 if "%~1"=="" goto end_parse
-if /i "%~1"=="/choco" set "RUN_CHOCO=1" & shift & goto parse_args
-if /i "%~1"=="/packages" set "RUN_PACKAGES=1" & shift & goto parse_args
-if /i "%~1"=="/all" set "RUN_CHOCO=1" & set "RUN_PACKAGES=1" & shift & goto parse_args
-if /i "%~1"=="/help" set "SHOW_HELP=1" & shift & goto parse_args
-if /i "%~1"=="-h" set "SHOW_HELP=1" & shift & goto parse_args
+if /i "%~1"=="/choco" set "RUN_CHOCO=1" & shift /1 & goto parse_args
+if /i "%~1"=="/packages" set "RUN_PACKAGES=1" & shift /1 & goto parse_args
+if /i "%~1"=="/all" set "RUN_CHOCO=1" & set "RUN_PACKAGES=1" & shift /1 & goto parse_args
+if /i "%~1"=="/help" set "SHOW_HELP=1" & shift /1 & goto parse_args
+if /i "%~1"=="-h" set "SHOW_HELP=1" & shift /1 & goto parse_args
 echo %LOG_PREFIX% Unknown argument: %~1
 set "SHOW_HELP=1"
 :end_parse
@@ -32,7 +32,7 @@ if %SHOW_HELP%==1 (
     echo Flags:
     echo   /choco    Only install/check Chocolatey.
     echo   /packages Only install packages from packages.config.
-    echo   /all      Install both (default).
+    echo   /all      Install both ^(default^).
     echo   /help     Show this help message.
     exit /b 0
 )
@@ -68,6 +68,9 @@ if %RUN_PACKAGES%==1 (
     ) else (
         echo %LOG_PREFIX% ERROR: packages.config not found.
     )
+
+    REM Audacity 4 is not on Chocolatey yet
+    winget install --id Audacity.Audacity --exact --source winget --silent --accept-package-agreements --accept-source-agreements
 )
 
 choco optimize
